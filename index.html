@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Clone - Web Player</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="icon" href="./assets/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="main">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav">
+        <div class="nav-option active"><i class="fa-solid fa-house"></i><a href="#">Home</a></div>
+        <div class="nav-option"><i class="fa-solid fa-magnifying-glass"></i><a href="#">Search</a></div>
+      </nav>
+      <div class="library">
+        <div class="options">
+          <div class="lib-option nav-option">
+            <img src="./assets/library_icon.png" alt="Library" />
+            <a href="#">Your Library</a>
+          </div>
+          <div class="icons">
+            <i class="fa-solid fa-plus"></i>
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </div>
+        <div class="lib-box">
+          <div class="box">
+            <p class="box-p1">Create your first playlist</p>
+            <p class="box-p2">It's easy, we'll help you</p>
+            <button class="badge">Create playlist</button>
+          </div>
+        </div>
+        <div class="lib-box">
+          <div class="box">
+            <p class="box-p1">Let's find some podcasts to follow</p>
+            <p class="box-p2">We'll keep you updated</p>
+            <button class="badge">Browse podcasts</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="sticky-nav">
+        <div class="sticky-nav-icons">
+          <img src="./assets/backward_icon.png" alt="Back" />
+          <img src="./assets/forward_icon.png" alt="Forward" class="hide" />
+        </div>
+        <div class="sticky-nav-options">
+          <button class="badge hide">Explore Premium</button>
+          <button class="badge dark-badge"><i class="fa-solid fa-circle-down" style="margin-right:5px;"></i> Install App</button>
+          <i class="fa-regular fa-user"></i>
+        </div>
+      </div>
+
+      <h2>Recently Played</h2>
+      <div class="cards-container">
+        <div class="card">
+          <img src="./assets/card1img.jpeg" class="card-img" alt="Top 50 Global" />
+          <p class="card-title">Top 50 - Global</p>
+          <p class="card-info">Your daily updates of the most played...</p>
+        </div>
+      </div>
+
+      <h2>Trending</h2>
+      <div class="cards-container">
+        <div class="card">
+          <img src="./assets/card2img.jpeg" class="card-img" alt="Trending Hits" />
+          <p class="card-title">Trending Hits</p>
+          <p class="card-info">The most played tracks now...</p>
+        </div>
+        <div class="card">
+          <img src="./assets/card3img.jpeg" class="card-img" alt="Viral 50" />
+          <p class="card-title">Viral 50</p>
+          <p class="card-info">Tracks going viral globally...</p>
+        </div>
+        <div class="card">
+          <img src="./assets/card4img.jpeg" class="card-img" alt="Top Pop" />
+          <p class="card-title">Top Pop</p>
+          <p class="card-info">Hits dominating the charts...</p>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="line"></div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Music Player -->
+  <div class="music-player">
+    <div class="album-info">
+      <img src="./assets/album_picture.jpeg" alt="Now Playing" class="album-thumb" />
+      <div>
+        <p class="track-title">Blinding Lights</p>
+        <p class="track-artist">The Weeknd</p>
+      </div>
+    </div>
+    <div class="controls">
+      <i class="fa-solid fa-shuffle"></i>
+      <i class="fa-solid fa-backward-step"></i>
+      <i class="fa-solid fa-circle-play play-button"></i>
+      <i class="fa-solid fa-forward-step"></i>
+      <i class="fa-solid fa-repeat"></i>
+    </div>
+    <div class="extra-controls">
+      <i class="fa-solid fa-volume-low" id="volume-icon"></i>
+      <input type="range" min="0" max="100" value="50" id="volume-slider" />
+    </div>
+  </div>
+
+  <script>
+    const volumeSlider = document.getElementById('volume-slider');
+    const volumeIcon = document.getElementById('volume-icon');
+
+    volumeSlider.addEventListener('input', () => {
+      const val = volumeSlider.value;
+      if (val == 0) volumeIcon.className = 'fa-solid fa-volume-xmark';
+      else if (val < 50) volumeIcon.className = 'fa-solid fa-volume-low';
+      else volumeIcon.className = 'fa-solid fa-volume-high';
+    });
+  </script>
+</body>
+</html>
